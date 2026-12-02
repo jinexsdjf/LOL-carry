@@ -46,18 +46,18 @@ The first few rows of my cleaned DataFrame are shown below
 ### Univariate Analysis
 I performed univariate analysis on the carry of each team based on the players position.
 <iframe
-  src="assets/carry-by-position.html"
+  src="assets/share-of-team-carries-by-position.html"
   width="800"
-  height="400"
+  height="500"
   frameborder="0"
 ></iframe>
 The bar chart shows ADCs (Bot lane) and Mid Laners are the most frequent team carries. This makes sense as ADCs and Mid Laners are expected to take on the role of dealing damage and securing kills for the team.
 
 I then plotted the distribution of carry score across all players
 <iframe
-  src="assets/carry-score-hist.html"
+  src="assets/distribution-of-carry-scores-across-all-players.html"
   width="800"
-  height="400"
+  height="500"
   frameborder="0"
 ></iframe>
 The plot shows the distribution of carry score is bimodal, with one smaller peak around 0.17 and a larger peak around 0.44. The smaller peak likely reflects the supports while the second larger peak reflects the laners (ADC, Mid, Top), suggesting the position strongly shapes who carries a match.
@@ -67,9 +67,9 @@ The plot shows the distribution of carry score is bimodal, with one smaller peak
 I performed bivariate analysis on the position and carry_score statistics and split by whether the player was the team carry or not.
 
 <iframe
-  src="assets/carry-vs-noncarry.html"
+  src="assets/carry-score-by-position-carries-vs-non-carries.html"
   width="800"
-  height="400"
+  height="500"
   frameborder="0"
 ></iframe>
 
@@ -103,6 +103,12 @@ First, I performed a permutation test on `split` and `league`
 
 The distribution of `league` when `split` is missing and not missing is as follows
 
+<iframe
+  src="assets/league-by-split-missingness.html"
+  width="800"
+  height="500"
+  frameborder="0"
+></iframe>
 
 I ran a permutation test by shuffling the missingness of split 1000 times to collect 1000 simulated TVD values between the two distributions, as described in the test statistic.
 
