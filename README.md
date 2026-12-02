@@ -96,9 +96,13 @@ I believe the missingness of the `teamid` column is NMAR, because whether or not
 I will be testing the if missingness of the `split` column depends on other columns. The two columns that I am testing the missingness of `split` on are the `league` and `side` columns.
 
 First, I performed a permutation test on `split` and `league`
+
 **Null Hypothesis:** The distribution of `league` when `split` is missing is the same as the distribution of `league` when `split` is not missing.
+
 **Alternative Hypothesis:** The distribution of `league` when `split` is missing is NOT the same as the distribution of `league` when `split` is not missing.
+
 **Test Statistic:** Total Variation Distance (TVD) between the distribution of `league` when `split` is missing and the distribution of `league` when `split` is not missing.
+
 **Significance Level: 0.05**
 
 The distribution of `league` when `split` is missing and not missing is as follows
@@ -112,12 +116,44 @@ The distribution of `league` when `split` is missing and not missing is as follo
 
 I ran a permutation test by shuffling the missingness of split 1000 times to collect 1000 simulated TVD values between the two distributions, as described in the test statistic.
 
+<iframe
+  src="assets/split-missingness-vs-league.html"
+  width="800"
+  height="500"
+  frameborder="0"
+></iframe>
 
-# Column analyzed: split (missing in about 14% of player rows). Test statistic: TVD with Significance level: 0.05.
-# Test 1: league. Null: the distribution of league is the same when split is missing and not missing. Alternative: it differs when split is missing and not missing.
-# Observed TVD = 0.78, p < 0.001, so we reject the null: the missingness of split depends on league (MAR).
-# Test 2: side. Null: the distribution of side is the same when split is missing and not missing. Alternative: it differs when split is missing and not missing.
-# Observed TVD = 0.0, p = 1.0, so we fail to reject the null: no evidence the missingness of split depends on side.
+The **observed statistic** for this permutation test is 0.7827506806832102, indicated by the vertical red line. We find the **p-value** < 0.001. Since the **p-value** is < 0.05 which is the significance level that I set, we **reject the null hypothesis**. The missingness of `split` depends on the `league` column
+
+I then ran a second permutation test on `split` and `side`.
+
+**Null Hypothesis:** The distribution of `side` when `split` is missing is the same as the distribution of `side` when `split` is not missing.
+
+**Alternative Hypothesis:** The distribution of `side` when `split` is missing is NOT the same as the distribution of `side` when `split` is not missing.
+
+**Test Statistic:** Total Variation Distance (TVD) between the distribution of `side` when `split` is missing and the distribution of `side` when `split` is not missing.
+
+**Significance Level: 0.05**
+
+The distribution of `side` when `split` is missing and not missing is as follows
+
+<iframe
+  src="assets/side-by-split-missingness.html"
+  width="800"
+  height="500"
+  frameborder="0"
+></iframe>
+
+I ran another permutation test by shuffling the missingness of split 1000 times to collect 1000 simulated TVD values between the two distributions, as described in the test statistic.
+
+<iframe
+  src="assets/split-missingness-vs-side.html"
+  width="800"
+  height="500"
+  frameborder="0"
+></iframe>
+
+The **observed statistic** for this permutation test is 0.0, indicated by the vertical red line. We find the **p-value** = 1.0 . Since the **p-value** is > 0.05 which is the significance level that I set, we ** fail to reject the null hypothesis**. The missingness of `split` does not depend on the `side` column
 
 ## Hypothesis Testing
 
