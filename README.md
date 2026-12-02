@@ -1,1 +1,28 @@
 # League of Legends ADC vs. Mid Laners: Who Carries More Often?
+By: Andrew Jin
+# Introduction
+
+League of Legends (LOL) is a popular multiplayer online battle arena (MOBA) game developed by Riot Games. It is one of the most widely played competitive esports games, consisting of dozens of competitive teams competing across different regions around the world. Each team consists of five players, each assigned to their own specific position: Top, Jungle, Mid, Bot(ADC), or Support. Each position contributes to each game, however, some roles have a greater impact on winning games than others.
+
+The dataset that I worked on comes from Oracle's Elixir that contains professional League of Legends match data from 2025. The dataset captures a wide variety of gameplay statistics, including team statistics, match outcomes, and individual player performance. The original dataset contained 165 columns and 120528 rows.  For this project however I selected 12 relevant columns and created 2 additional columns using data from the relevant columns to support my analysis. After filtering for incomplete match data, the cleaned dataset ended up with 92240 rows and 14 columns.
+
+| Column Name | Description |
+|---|---|
+| gameid | Unique identifier assigned to each League of Legends match. |
+| datacompleteness | Indicates the completeness of the match data. |
+| position | The player's assigned position or role in the game (Top, Jungle, Middle, Bottom, Support) |
+| side | Indicates which side the player's team played on (Blue or Red). |
+| result | Indicates whether the team won or lost the match. |
+| kills | Total numbers of kills by the player during the match. |
+| deaths | Total number of times the player died during the match. |
+| assists | Total number of assists the player had during the match. |
+| dpm | How much damage a player deals on average per minute in the match. |
+| damageshare | The percentage of the team's total damage the player contributed to in the match. |
+| earnedgoldshare | The percentage of the team's total earned gold the player accumulated in the match.|
+| cspm | The creep score per minute, measuring how many minions and monsters a player farms per minute. |
+| carry_score | A custom score calculted by adding a player's damage share and earned gold share to measure their overall contribution to the team's resource and damage output. (carry_score = damageshare + earnedgoldshare)  |
+| carry | A Boolean variable (True or False) indicating whether a player is considered the carry of the match. |
+
+One interesting aspect of League of Legends is how differently each position contributes to the teams success. More specifically, the ADC (Bot) and Mid Lane positions are often expected to be major contributors to the teams damage output and overall performance in the match. Both roles can have significant impacts on the outcome of the match, which raises an interesting question on which of these two positions are more likely to be the leading contributors of their teams.
+
+The central question I am interested in investigating is **Are ADCS or Mid Laners more likely to be classified as the carry on their team?** To answer this question, I will be using the 2 additional columns called carry_score and carry that I created using data from existing columns in the dataset. The carry_score variable combines a player's damage share and gold share, while the carry variable identifies whether or not a player has the highest carry score on their team. These variables will allow me to compare these two positions and determine which one is ore frequently classified as their team's carry.
