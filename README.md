@@ -34,6 +34,7 @@ The raw dataset has 165 columns, where each game could appear in up to 12 rows, 
 I then created two new columns: `carry_score` (a player's damage plus gold share) and `carry` (True for the player with highest `carry_score`, False otherwise). I used the shares rather just purely raw stats because carrying means that the player is outperforming and standing out relative to their teammates. This resulted in a dataset containing 92240 player rows across 18448 matches played by across all teams.
 
 The first few rows of my cleaned DataFrame are shown below
+
 | gameid           | datacompleteness   | position   | side   |   result |   kills |   deaths |   assists |     dpm |   damageshare |   earnedgoldshare |   cspm |   carry_score | carry   |
 |:-----------------|:-------------------|:-----------|:-------|---------:|--------:|---------:|----------:|--------:|--------------:|------------------:|-------:|--------------:|:--------|
 | LOLTMNT03_179647 | complete           | top        | Blue   |        0 |       1 |        2 |         1 | 759.648 |         0.402 |             0.29  |  8.819 |         0.692 | True    |
@@ -42,7 +43,8 @@ The first few rows of my cleaned DataFrame are shown below
 | LOLTMNT03_179647 | complete           | bot        | Blue   |        0 |       1 |        3 |         1 | 259.975 |         0.138 |             0.239 |  9.46  |         0.376 | False   |
 | LOLTMNT03_179647 | complete           | sup        | Blue   |        0 |       0 |        3 |         2 | 157.312 |         0.083 |             0.089 |  1.432 |         0.172 | False   |
 
-###Univariate Analysis
+### Univariate Analysis
+
 
 ## Assessment of Missingness
 
