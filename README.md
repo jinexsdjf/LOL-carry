@@ -48,7 +48,7 @@ I performed univariate analysis on the carry of each team based on the players p
 <iframe
   src="assets/share-of-team-carries-by-position.html"
   width="800"
-  height="500"
+  height="450"
   frameborder="0"
 ></iframe>
 The bar chart shows ADCs (Bot lane) and Mid Laners are the most frequent team carries. This makes sense as ADCs and Mid Laners are expected to take on the role of dealing damage and securing kills for the team.
@@ -57,7 +57,7 @@ I then plotted the distribution of carry score across all players
 <iframe
   src="assets/distribution-of-carry-scores-across-all-players.html"
   width="800"
-  height="500"
+  height="450"
   frameborder="0"
 ></iframe>
 The plot shows the distribution of carry score is bimodal, with one smaller peak around 0.17 and a larger peak around 0.44. The smaller peak likely reflects the supports while the second larger peak reflects the laners (ADC, Mid, Top), suggesting the position strongly shapes who carries a match.
@@ -69,7 +69,7 @@ I performed bivariate analysis on the position and carry_score statistics and sp
 <iframe
   src="assets/carry-score-by-position-carries-vs-non-carries.html"
   width="800"
-  height="500"
+  height="450"
   frameborder="0"
 ></iframe>
 
@@ -92,7 +92,7 @@ This allowed me to better visualize the true distribution of carries based on ea
 ### NMAR Analysis
 I believe the missingness of the `teamid` column is NMAR, because whether or not a team has a recorded ID depends on how well documented that team is in the provider's registry. No column in the dataset captures this. As a result, less established teams may be the ones to have a missing id, so the missingness of this column could depend on the missing value itself. Additional data that could make this columns missingness MAR, is to add a team registry column or a tier column representing which level of competitive play this team is in.
 
-###Missingness Dependency
+### Missingness Dependency
 I will be testing the if missingness of the `split` column depends on other columns. The two columns that I am testing the missingness of `split` on are the `league` and `side` columns.
 
 First, I performed a permutation test on `split` and `league`
@@ -110,7 +110,7 @@ The distribution of `league` when `split` is missing and not missing is as follo
 <iframe
   src="assets/league-by-split-missingness.html"
   width="800"
-  height="500"
+  height="450"
   frameborder="0"
 ></iframe>
 
@@ -119,7 +119,7 @@ I ran a permutation test by shuffling the missingness of split 1000 times to col
 <iframe
   src="assets/split-missingness-vs-league.html"
   width="800"
-  height="500"
+  height="450"
   frameborder="0"
 ></iframe>
 
@@ -140,7 +140,7 @@ The distribution of `side` when `split` is missing and not missing is as follows
 <iframe
   src="assets/side-by-split-missingness.html"
   width="800"
-  height="500"
+  height="450"
   frameborder="0"
 ></iframe>
 
@@ -149,13 +149,19 @@ I ran another permutation test by shuffling the missingness of split 1000 times 
 <iframe
   src="assets/split-missingness-vs-side.html"
   width="800"
-  height="500"
+  height="450"
   frameborder="0"
 ></iframe>
 
 The **observed statistic** for this permutation test is 0.0, indicated by the vertical red line. We find the **p-value** = 1.0 . Since the **p-value** is > 0.05 which is the significance level that I set, we **fail to reject the null hypothesis**. The missingness of `split` does not depend on the `side` column
 
 ## Hypothesis Testing
+
+#I am performing a permutation test
+#The null hypothesis is that the win rate when the ADC is the carry is the same as the win rate when the mid laner is the carry
+#The alternative hypothesis is the win rate when the ADC is the carry differs from the win rate when the mid laner is the carry
+#Test Statistic: Absolute difference in mean win rate when the ADC is the carry and the win rate when the mid laner is the carry
+#significance level 0.05 (5%)
 
 ## Framing a Prediction Problem
 
