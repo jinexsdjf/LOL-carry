@@ -1,6 +1,6 @@
 # League of Legends ADC vs. Mid Laners: Who Carries More Often?
 By: Andrew Jin
-# Introduction
+## Introduction
 
 League of Legends (LOL) is a popular multiplayer online battle arena (MOBA) game developed by Riot Games. It is one of the most widely played competitive esports games, consisting of dozens of competitive teams competing across different regions around the world. Each team consists of five players, each assigned to their own specific position: Top, Jungle, Mid, Bot(ADC), or Support. Each position contributes to each game, however, some roles have a greater impact on winning games than others.
 
@@ -26,3 +26,17 @@ The dataset that I worked on comes from Oracle's Elixir that contains profession
 One interesting aspect of League of Legends is how differently each position contributes to the teams success. More specifically, the ADC (Bot) and Mid Lane positions are often expected to be major contributors to the teams damage output and overall performance in the match. Both roles can have significant impacts on the outcome of the match, which raises an interesting question on which of these two positions are more likely to be the leading contributors of their teams.
 
 The central question I am interested in investigating is **Are ADCS or Mid Laners more likely to be classified as the carry on their team?** To answer this question, I will be using the 2 additional columns called carry_score and carry that I created using data from existing columns in the dataset. The carry_score variable combines a player's damage share and gold share, while the carry variable identifies whether or not a player has the highest carry score on their team. These variables will allow me to compare these two positions and determine which one is more frequently classified as their team's carry.
+
+## Data Cleaning and Exploratory Data Analysis
+
+## Assessment of Missingness
+
+## Hypothesis Testing
+
+## Framing a Prediction Problem
+
+## Baseline Model
+
+## Final Model
+
+## Fair Analysis
