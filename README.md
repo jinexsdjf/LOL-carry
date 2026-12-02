@@ -123,7 +123,7 @@ I ran a permutation test by shuffling the missingness of split 1000 times to col
   frameborder="0"
 ></iframe>
 
-The **observed statistic** for this permutation test is 0.7827506806832102, indicated by the vertical red line. We find the **p-value** < 0.001. Since the **p-value** is < 0.05 which is the significance level that I set, we **reject the null hypothesis**. The missingness of `split` depends on the `league` column
+The **observed statistic** for this permutation test is about 0.783, indicated by the vertical red line. We find the **p-value** < 0.001. Since the **p-value** is < 0.05 which is the significance level that I set, we **reject the null hypothesis**. The missingness of `split` depends on the `league` column
 
 I then ran a second permutation test on `split` and `side`.
 
@@ -156,12 +156,28 @@ I ran another permutation test by shuffling the missingness of split 1000 times 
 The **observed statistic** for this permutation test is 0.0, indicated by the vertical red line. We find the **p-value** = 1.0 . Since the **p-value** is > 0.05 which is the significance level that I set, we **fail to reject the null hypothesis**. The missingness of `split` does not depend on the `side` column
 
 ## Hypothesis Testing
+I will be testing whether the win rate differ between games where the ADC (Bot Lane) was the team carry and games where the mid laner was the team carry. The relevant columns are `result` and `position`, where I restricted the rows where `carry` is True and `position` is bot or mid.
 
-#I am performing a permutation test
-#The null hypothesis is that the win rate when the ADC is the carry is the same as the win rate when the mid laner is the carry
-#The alternative hypothesis is the win rate when the ADC is the carry differs from the win rate when the mid laner is the carry
-#Test Statistic: Absolute difference in mean win rate when the ADC is the carry and the win rate when the mid laner is the carry
-#significance level 0.05 (5%)
+**Null hypothesis:** The win rate when the ADC is the team carry is the same as the win rate when the mid laner is the team carry. 
+
+**Alternative hypothesis:** The win rate when the ADC is the team carry differs from the win rate when the mid laner is the team carry.
+
+**Test statistic:** The absolute difference in mean win rate between games where the ADC was the carry and games where the mid laner was the carry.
+
+**Significance level:** 0.05
+
+These are good choices because `result` is a 0/1 outcome, which means the mean of this is the win rate, measuring how often a team wins matches. A permutation test makes no assumptions about the distribution of the data, and shuffling the `position` labels allows us to simulate an environment where the carry's position has no relationship with winning. Each game keeps its true outcome, but it is randomly reassign to ADC (bot Lane) or mid Lane. The alternative is two-sided because I had no prior expectation of one role to win more often, which is why absolute difference is the matching statistic.
+
+I performed a permutation test with 10,000 shuffles to build the distribution of the test statistic under the null hypothesis. The plot below shows the observed statistic against that distribution.
+
+<iframe
+  src="assets/absolute-difference-win-rate.html"
+  width="800"
+  height="450"
+  frameborder="0"
+></iframe>
+
+The observed difference I got was about 0.058, indicated by the vertical red line. None of the 10000 permuted differences was as large as the observed one, which gave me a `p-value < 0.0001`, which is below the 0.05 significance level, and we reject the null hypothesis. This suggests the win rate between games where the ADC (bot lane) is the carry differs from games where the mid lane is the carry.
 
 ## Framing a Prediction Problem
 
