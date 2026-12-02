@@ -8,26 +8,30 @@ The dataset that I worked on comes from Oracle's Elixir that contains profession
 
 | Column Name | Description |
 |---|---|
-| gameid | Unique identifier assigned to each League of Legends match. |
-| datacompleteness | Indicates the completeness of the match data. |
-| position | The player's assigned position or role in the game (Top, Jungle, Middle, Bottom, Support) |
-| side | Indicates which side the player's team played on (Blue or Red). |
-| result | Indicates whether the team won or lost the match. |
-| kills | Total numbers of kills by the player during the match. |
-| deaths | Total number of times the player died during the match. |
-| assists | Total number of assists the player had during the match. |
-| dpm | How much damage a player deals on average per minute in the match. |
-| damageshare | The percentage of the team's total damage the player contributed to in the match. |
-| earnedgoldshare | The percentage of the team's total earned gold the player accumulated in the match.|
-| cspm | The creep score per minute, measuring how many minions and monsters a player farms per minute. |
-| carry_score | A custom score calculted by adding a player's damage share and earned gold share to measure their overall contribution to the team's resource and damage output. (carry_score = damageshare + earnedgoldshare)  |
-| carry | A Boolean variable (True or False) indicating whether a player is considered the carry of the match. |
+| `gameid` | Unique identifier assigned to each League of Legends match. |
+| `datacompleteness` | Indicates the completeness of the match data. |
+| `position` | The player's assigned position or role in the game (Top, Jungle, Middle, Bottom, Support) |
+| `side` | Indicates which side the player's team played on (Blue or Red). |
+| `result` | Indicates whether the team won or lost the match. |
+| `kills` | Total numbers of kills by the player during the match. |
+| `deaths` | Total number of times the player died during the match. |
+| `assists` | Total number of assists the player had during the match. |
+| `dpm` | How much damage a player deals on average per minute in the match. |
+| `damageshare` | The percentage of the team's total damage the player contributed to in the match. |
+| `earnedgoldshare` | The percentage of the team's total earned gold the player accumulated in the match.|
+| `cspm` | The creep score per minute, measuring how many minions and monsters a player farms per minute. |
+| `carry_score` | A custom score calculted by adding a player's damage share and earned gold share to measure their overall contribution to the team's resource and damage output. (carry_score = damageshare + earnedgoldshare)  |
+| `carry` | A Boolean variable (True or False) indicating whether a player is considered the carry of the match. |
 
 One interesting aspect of League of Legends is how differently each position contributes to the teams success. More specifically, the ADC (Bot) and Mid Lane positions are often expected to be major contributors to the teams damage output and overall performance in the match. Both roles can have significant impacts on the outcome of the match, which raises an interesting question on which of these two positions are more likely to be the leading contributors of their teams.
 
 The central question I am interested in investigating is **Are ADCS or Mid Laners more likely to be classified as the carry on their team?** To answer this question, I will be using the 2 additional columns called carry_score and carry that I created using data from existing columns in the dataset. The carry_score variable combines a player's damage share and gold share, while the carry variable identifies whether or not a player has the highest carry score on their team. These variables will allow me to compare these two positions and determine which one is more frequently classified as their team's carry.
 
 ## Data Cleaning and Exploratory Data Analysis
+### Data Cleaning
+The raw dataset has 165 columns, where each game could appear in up to 12 rows, one for each of the 10 players, and two summary rows for the teams. I first kept 12 relevant columns: `gameid`, `datacompleteness`, `position`, `side`, `result`, `kills`, `deaths`, `assists`, `dpm`, `damageshare`, `earnedgoldshare`, `cspm`.   Since my question is about individual players and not teams, I filtered my dataset so that it only contained player data and not team data. I also filtered on `datacompleteness` so that I only keep complete games. 
+
+I then created two new columns: `carry_score` (a player's damage plus gold share) and `carry` (True for the player with highest `carry_score`, False otherwise). I used the shares rather just purely raw stats because carrying means that the player is outperforming and standing out relative to their teammates. This resulted in a dataset containing 92240 player rows across 18448 matches played by across all teams.
 
 ## Assessment of Missingness
 
