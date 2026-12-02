@@ -51,7 +51,7 @@ I performed univariate analysis on the carry of each team based on the players p
   height="400"
   frameborder="0"
 ></iframe>
-The bar chart shows ADCs(Bot lane) and Mid Laners are the most frequent team carries. This makes sense as ADCs and Mid Laners are expected to take on the role of dealing damage and securing kills for the team.
+The bar chart shows ADCs (Bot lane) and Mid Laners are the most frequent team carries. This makes sense as ADCs and Mid Laners are expected to take on the role of dealing damage and securing kills for the team.
 
 I then plotted the distribution of carry score across all players
 <iframe
@@ -86,9 +86,32 @@ In this section, I wanted to better visualize the real distribution of carries b
 | Sup      | 3       | 18,448 | 0.02% |
 | Top      | 2,986   | 18,448 | 16.19% |
 
-This allowed me to better visualize the true distribution of carries based on each position. Interesting enough the ADCs(Bot Lane) had a much higher carry rate than any other position. Even compared to the Mid Laners.
+This allowed me to better visualize the true distribution of carries based on each position. Interesting enough the ADCs (Bot Lane) had a much higher carry rate than any other position. Even compared to the Mid Laners.
 
 ## Assessment of Missingness
+### NMAR Analysis
+I believe the missingness of the `teamid` column is NMAR, because whether or not a team has a recorded ID depends on how well documented that team is in the provider's registry. No column in the dataset captures this. As a result, less established teams may be the ones to have a missing id, so the missingness of this column could depend on the missing value itself. Additional data that could make this columns missingness MAR, is to add a team registry column or a tier column representing which level of competitive play this team is in.
+
+###Missingness Dependency
+I will be testing the if missingness of the `split` column depends on other columns. The two columns that I am testing the missingness of `split` on are the `league` and `side` columns.
+
+First, I performed a permutation test on `split` and `league`
+**Null Hypothesis:** The distribution of `league` when `split` is missing is the same as the distribution of `league` when `split` is not missing.
+**Alternative Hypothesis:** The distribution of `league` when `split` is missing is NOT the same as the distribution of `league` when `split` is not missing.
+**Test Statistic:** Total Variation Distance (TVD) between the distribution of `league` when `split` is missing and the distribution of `league` when `split` is not missing.
+**Significance Level: 0.05**
+
+The distribution of `league` when `split` is missing and not missing is as follows
+
+
+I ran a permutation test by shuffling the missingness of split 1000 times to collect 1000 simulated TVD values between the two distributions, as described in the test statistic.
+
+
+# Column analyzed: split (missing in about 14% of player rows). Test statistic: TVD with Significance level: 0.05.
+# Test 1: league. Null: the distribution of league is the same when split is missing and not missing. Alternative: it differs when split is missing and not missing.
+# Observed TVD = 0.78, p < 0.001, so we reject the null: the missingness of split depends on league (MAR).
+# Test 2: side. Null: the distribution of side is the same when split is missing and not missing. Alternative: it differs when split is missing and not missing.
+# Observed TVD = 0.0, p = 1.0, so we fail to reject the null: no evidence the missingness of split depends on side.
 
 ## Hypothesis Testing
 
