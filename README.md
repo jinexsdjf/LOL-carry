@@ -78,7 +78,13 @@ According to the plot, the carry score varied roughly around 0.55-0.60 regardles
 ### Interesting Aggregates
 In this section, I wanted to better visualize the real distribution of carries based on each position. I first grouped by the position and whether they were the carry or not. I then aggregated 3 columns to indicate the total number of carries each position got in respect to the total number of games played, then calculated the carry rate given these values.
 
-| position   |   carries |   games |   carry_rate |\n|:-----------|----------:|--------:|-------------:|\n| bot        |      9081 |   18448 |  0.492248    |\n| jng        |       655 |   18448 |  0.0355052   |\n| mid        |      5723 |   18448 |  0.310223    |\n| sup        |         3 |   18448 |  0.000162619 |\n| top        |      2986 |   18448 |  0.16186     |
+| Position | Carries | Games | Carry Rate |
+|----------|--------:|------:|-----------:|
+| Bot      | 9,081   | 18,448 | 49.22% |
+| Jng      | 655     | 18,448 | 3.55% |
+| Mid      | 5,723   | 18,448 | 31.02% |
+| Sup      | 3       | 18,448 | 0.02% |
+| Top      | 2,986   | 18,448 | 16.19% |
 
 This allowed me to better visualize the true distribution of carries based on each position. Interesting enough the ADCs(Bot Lane) had a much higher carry rate than any other position. Even compared to the Mid Laners.
 
