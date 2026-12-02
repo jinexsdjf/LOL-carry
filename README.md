@@ -44,28 +44,36 @@ The first few rows of my cleaned DataFrame are shown below
 | LOLTMNT03_179647 | complete           | sup        | Blue   |        0 |       0 |        3 |         2 | 157.312 |         0.083 |             0.089 |  1.432 |         0.172 | False   |
 
 ### Univariate Analysis
-
 I performed univariate analysis on the carry of each team based on the players position.
-
 <iframe
   src="assets/carry-by-position.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-
 The bar chart shows ADCs(Bot lane) and Mid Laners are the most frequent team carries. This makes sense as ADCs and Mid Laners are expected to take on the role of dealing damage and securing kills for the team.
 
 I then plotted the distribution of carry score across all players
-
 <iframe
   src="assets/carry-score-hist.html"
   width="800"
   height="600"
   frameborder="0"
 ></iframe>
-
 The plot shows the distribution of carry score is bimodal, with one smaller peak around 0.17 and a larger peak around 0.44. The smaller peak likely reflects the supports while the second larger peak reflects the laners (ADC, Mid, Top), suggesting the position strongly shapes who carries a match.
+
+### Bivariate Analysis
+
+I performed bivariate analysis on the position and carry_score statistics and split by whether the player was the team carry or not.
+
+<iframe
+  src="assets/carry-vs-noncarry.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
+
+According to the plot, the carry score varied roughly around 0.55-0.60 regardless of the position if the player was the carry. While non-carry scores depended more on the position.
 
 ## Assessment of Missingness
 
