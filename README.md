@@ -42,6 +42,8 @@ The first few rows of my cleaned DataFrame are shown below
 | LOLTMNT03_179647 | complete           | bot        | Blue   |        0 |       1 |        3 |         1 | 259.975 |         0.138 |             0.239 |  9.46  |         0.376 | False   |
 | LOLTMNT03_179647 | complete           | sup        | Blue   |        0 |       0 |        3 |         2 | 157.312 |         0.083 |             0.089 |  1.432 |         0.172 | False   |
 
+###Univariate Analysis
+
 ## Assessment of Missingness
 
 ## Hypothesis Testing
