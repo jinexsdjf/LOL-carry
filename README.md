@@ -153,7 +153,7 @@ I ran another permutation test by shuffling the missingness of split 1000 times 
   frameborder="0"
 ></iframe>
 
-The **observed statistic** for this permutation test is 0.0, indicated by the vertical red line. We find the **p-value** = 1.0 . Since the **p-value** is > 0.05 which is the significance level that I set, we ** fail to reject the null hypothesis**. The missingness of `split` does not depend on the `side` column
+The **observed statistic** for this permutation test is 0.0, indicated by the vertical red line. We find the **p-value** = 1.0 . Since the **p-value** is > 0.05 which is the significance level that I set, we **fail to reject the null hypothesis**. The missingness of `split` does not depend on the `side` column
 
 ## Hypothesis Testing
 
