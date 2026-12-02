@@ -45,6 +45,12 @@ The first few rows of my cleaned DataFrame are shown below
 
 ### Univariate Analysis
 
+<iframe
+  src="assets/carry-by-position.html"
+  width="800"
+  height="600"
+  frameborder="0"
+></iframe>
 
 ## Assessment of Missingness
 
