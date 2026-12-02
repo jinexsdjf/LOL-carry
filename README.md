@@ -75,6 +75,13 @@ I performed bivariate analysis on the position and carry_score statistics and sp
 
 According to the plot, the carry score varied roughly around 0.55-0.60 regardless of the position if the player was the carry. While non-carry scores depended more on the position.
 
+### Interesting Aggregates
+In this section, I wanted to better visualize the real distribution of carries based on each position. I first grouped by the position and whether they were the carry or not. I then aggregated 3 columns to indicate the total number of carries each position got in respect to the total number of games played, then calculated the carry rate given these values.
+
+| position   |   carries |   games |   carry_rate |\n|:-----------|----------:|--------:|-------------:|\n| bot        |      9081 |   18448 |  0.492248    |\n| jng        |       655 |   18448 |  0.0355052   |\n| mid        |      5723 |   18448 |  0.310223    |\n| sup        |         3 |   18448 |  0.000162619 |\n| top        |      2986 |   18448 |  0.16186     |
+
+This allowed me to better visualize the true distribution of carries based on each position. Interesting enough the ADCs(Bot Lane) had a much higher carry rate than any other position. Even compared to the Mid Laners.
+
 ## Assessment of Missingness
 
 ## Hypothesis Testing
