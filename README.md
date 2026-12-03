@@ -180,6 +180,13 @@ I performed a permutation test with 10,000 shuffles to build the distribution of
 The observed difference I got was about 0.058, indicated by the vertical red line. None of the 10000 permuted differences was as large as the observed one, which gave me a `p-value < 0.0001`, which is below the 0.05 significance level, and we reject the null hypothesis. This suggests the win rate between games where the ADC (bot lane) is the carry differs from games where the mid lane is the carry.
 
 ## Framing a Prediction Problem
+From the previous sections, we've seen that ADCs (Bot) and mid laners are their team's carry far more often than other roles (about 49% and 31% of team-games). This raises an additional question: **can we predict whether a player was their team's carry using their position and post-game stats?**
+
+This is a classification problem, where I will be using the response variable `carry` (True or False). More specifically, this is a binary classification because each player is either the carry (True) or not (False). Exactly one of the five players on each team is the carry, so about 20% of rows are carries and 80% are not. I chose this variable because it extends the central question: if we can identify the carry solely from position and basic game stats, it tells how much position shapes who carries a match.
+
+I will be evaluating my model with F1-score. This is because only about 20% of the players are the carries of a match, a model that always predicts "not carry" would reach around 80% accuracy while finding no carries at all. As a result, accuracy would be misleading. F1 balances the precision (how often a predicted carry is a real carry) and recall (how many real carries we find), so a model that never finds a carry scores 0. I also report the precision and recall of the model.
+
+I make the prediction after the game ends, so I know each player's `position`, `side`, `kills`, `deaths`, `assists`, `cspm`, and the match `result`. These are the statistics that are collected while the match is played, so I will train my model based on the above features. I do not use `damageshare`, `earnedgoldshare`, `carry_score`, or `dpm`: the first two define the carry label, and dpm is nearly the same as damage share, so using them would make the task trivial. I will also split the data 75% train and 25% test (69,180 and 23,060 rows), using a straified split to keep the 20% carry rate in both.
 
 ## Baseline Model
 
