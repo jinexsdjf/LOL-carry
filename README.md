@@ -211,4 +211,33 @@ I tuned three hyperparameters with `GridSearchCv` using 3-fold cross-validation 
 The best combination was `max_depth=15`, `min_samples_leaf=5`, and `class_weight="balanced"`, with a cross-validated F1 of 0.670. The grid search then refit the best model on the whole training set. I evaluated it on the same held-out test set as the baseline, so the comparison reflects the models and not the data.
 
 The final model improves F1 from around, and the cross-validated F1 which is around 0.670 is close to the test F1, which suggests it generalizes. Recall rose from around 0.485 to around 0.808: the baseline model missed more than half of the carries, now the final model finds about 4 carries in 5. Precision fell from around 0.691 to around 0.589, which means the final model flags more non-carries as carries. Accuracy is essentially unchanged, which is why we judge the models by F1. Training F1 (0.78) is higher than test F1 (0.68), so there is some overfitting, but the test score is still clearly above the baseline's.
-## Fair Analysis
+
+## Fairness Analysis
+I am going to access whether or not my model is fair amongst different groups. The question I am examining is: Does my final model identify carries equally well for bot players and mid players?
+
+To do so I made two groups, **Group X:** bot players (ADCs) and **Group Y:** mid players. I evaluated both groups only on the held-out test set, using the final model's predictions without retraining. I used the F1-score evaluation metric because 
+only about 20% of players are carries, so accuracy is misleading, and F1 balances precision and recall on the carry class.
+
+**Null hypothesis:** The model is fair. Its F1-score for bot players and mid players is roughly the same, and any difference is due to random chance.
+
+**Alternative hypothesis:** The model is not equally accurate for both groups. Its F1-score for bot players differs from its F1-score for mid players.
+
+**Test statistic:** The absolute difference in F1-score, |F1(bot) − F1(mid)|.
+
+**Significance level:** 0.05
+
+I performed a permutation test with 1000 shuffles. Each shuffle randomly reassigns the "bot" and "mid" labels while keeping every row's true and predicted carry values together, which simulates a environment where position has no relationship with how well the model performs. The plot below shows the observed statistic against the permuted distribution.
+
+<iframe
+  src="assets/absolute-difference-bot-mid.html"
+  width="800"
+  height="450"
+  frameborder="0"
+></iframe>
+bot 0.7486157253599114
+mid 0.6461193611655927
+observed: 0.10249636419431873 p-value: 0.0
+
+I got the F1-score for bot players was around 0.749 and 0.646 for mid players, with an observed difference of around 0.10. None of the 
+
+**Results:** The final model's F1-score was about 0.749 for bot players and 0.646 for mid players, an observed difference of about 0.10. None of the 1000 permuted differences was as large as the observed one, giving a **p-value < 0.001**, which is below the 0.05 significance level, so we reject the null hypothesis. This suggests the model identifies carries more accurately for bot players than for mid players.
