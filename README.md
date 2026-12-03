@@ -210,11 +210,5 @@ I tuned three hyperparameters with `GridSearchCv` using 3-fold cross-validation 
 
 The best combination was `max_depth=15`, `min_samples_leaf=5`, and `class_weight="balanced"`, with a cross-validated F1 of 0.670. The grid search then refit the best model on the whole training set. I evaluated it on the same held-out test set as the baseline, so the comparison reflects the models and not the data.
 
-FINAL  train F1: 0.7819716611395839
-FINAL  test  F1: 0.6812243033348561
-FINAL  precision: 0.5886625611874309
-FINAL  recall:    0.808326105810928
-FINAL  accuracy:  0.8486990459670425
-
 The final model improves F1 from around, and the cross-validated F1 which is around 0.670 is close to the test F1, which suggests it generalizes. Recall rose from around 0.485 to around 0.808: the baseline model missed more than half of the carries, now the final model finds about 4 carries in 5. Precision fell from around 0.691 to around 0.589, which means the final model flags more non-carries as carries. Accuracy is essentially unchanged, which is why we judge the models by F1. Training F1 (0.78) is higher than test F1 (0.68), so there is some overfitting, but the test score is still clearly above the baseline's.
 ## Fair Analysis
