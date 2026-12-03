@@ -189,6 +189,17 @@ I will be evaluating my model with F1-score. This is because only about 20% of t
 I make the prediction after the game ends, so I know each player's `position`, `side`, `kills`, `deaths`, `assists`, `cspm`, and the match `result`. These are the statistics that are collected while the match is played, so I will train my model based on the above features. I do not use `damageshare`, `earnedgoldshare`, `carry_score`, or `dpm`: the first two define the carry label, and dpm is nearly the same as damage share, so using them would make the task trivial. I will also split the data 75% train and 25% test (69,180 and 23,060 rows), using a straified split to keep the 20% carry rate in both.
 
 ## Baseline Model
+For the baseline model, I used a logistic regression in a single Pipeline, predicting whether a player was their team's carry. The model uses seven features:
+
+3 of which are **nominal**: `position`, `side`, and `result`. I one-hot encoded both `position` and `side` with `OneHotEncoder`, so each category becomes its own 0/1 column. I did not need to encode result because it was already a binary win/loss indicator that is in 0/1 form. 4 features are **quantitative**: `kills`, `deaths`, `assists`, and `cspm`. I standardized these with `StandardScaler` so that they are on comparable scales. I had 0 features that were **ordinal**.
+
+The encodings and the model are all in one Pipeline, so the same transformations are applied to the training and test data. I fit the model on the training set (69,180 rows) and evaluated it on the held-out test set (23,060 rows), which tests how well it generalizes to unseen data.
+
+Test precision: 0.6906452608829886
+Test recall: 0.48503902862098874
+Test accuracy: 0.8535559410234171
+
+The training F1 was around 0.5686, nearly identical to the test F1 of around 0.570, so the model is not overfitting. I consider my current model to be decent because it got an F1 of around 0.57 with around 85.36% accuracy. However, the precision which is around 0.691 is much higher than recall which is around 0.485. This means when the model calls someone a carry it is usually right, but it misses more than half of the actual carries.
 
 ## Final Model
 
