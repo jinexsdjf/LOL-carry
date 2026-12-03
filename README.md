@@ -198,5 +198,23 @@ The encodings and the model are all in one Pipeline, so the same transformations
 The training F1 was around 0.5686, nearly identical to the test F1 of around 0.570, so the model is not overfitting. I consider my current model to be decent because it got an F1 of around 0.57 with around 85.36% accuracy. However, the precision which is around 0.691 is much higher than recall which is around 0.485. This means when the model calls someone a carry it is usually right, but it misses more than half of the actual carries.
 
 ## Final Model
+In my final model, I added four more team-relative features: `kill_share`, `assist_share`, `death_share`, and `cspm_share`. Each feature is a player's stat divided by their team's total for that game. Being the carry means standing out among your own teammates, and a raw count says little about that. Five kills in a slow game could be the most on a team or the least on the team in a high kill match. A share removes the difference in game pace, and it measure's a player's contribution relative to their four teammates. Shares are also natural for this label, because the carry is defined from team-relative shares (damage and gold) in the first place. These features use only stats that are known once the game ends, and never the label or its components, so they respect the time of prediction.
 
+The final modeling algorithm I chose is a random forest classifier in a single Pipeline, which one-hot encodes which one-hot encodes `position` and `side` and passes the numeric features through unscaled, since tree models are unaffected by feature scale. I chose a random forest over the baseline's logistic regression because it can capture interactions, such as a high kill share meaning something different for a bot laner than for a support, which a linear model cannot.
+
+I tuned three hyperparameters with `GridSearchCv` using 3-fold cross-validation on the training set on only the training set and F1 as the selection metric:
+
+- `max_depth` (5, 10, 15): controls how complex the trees are. Too deep overfits and too shallow underfits.
+- `min_samples_leaf` (5, 20): requires a minimum number of rows per leaf, which smooths predictions and limits overfitting.
+- `class_weight` (none or balanced): only about 20% of players are carries, and the baseline's recall was low, so I tested weighting the carry class more heavily.
+
+The best combination was `max_depth=15`, `min_samples_leaf=5`, and `class_weight="balanced"`, with a cross-validated F1 of 0.670. The grid search then refit the best model on the whole training set. I evaluated it on the same held-out test set as the baseline, so the comparison reflects the models and not the data.
+
+FINAL  train F1: 0.7819716611395839
+FINAL  test  F1: 0.6812243033348561
+FINAL  precision: 0.5886625611874309
+FINAL  recall:    0.808326105810928
+FINAL  accuracy:  0.8486990459670425
+
+The final model improves F1 from around, and the cross-validated F1 which is around 0.670 is close to the test F1, which suggests it generalizes. Recall rose from around 0.485 to around 0.808: the baseline model missed more than half of the carries, now the final model finds about 4 carries in 5. Precision fell from around 0.691 to around 0.589, which means the final model flags more non-carries as carries. Accuracy is essentially unchanged, which is why we judge the models by F1. Training F1 (0.78) is higher than test F1 (0.68), so there is some overfitting, but the test score is still clearly above the baseline's.
 ## Fair Analysis
