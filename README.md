@@ -195,10 +195,6 @@ For the baseline model, I used a logistic regression in a single Pipeline, predi
 
 The encodings and the model are all in one Pipeline, so the same transformations are applied to the training and test data. I fit the model on the training set (69,180 rows) and evaluated it on the held-out test set (23,060 rows), which tests how well it generalizes to unseen data.
 
-Test precision: 0.6906452608829886
-Test recall: 0.48503902862098874
-Test accuracy: 0.8535559410234171
-
 The training F1 was around 0.5686, nearly identical to the test F1 of around 0.570, so the model is not overfitting. I consider my current model to be decent because it got an F1 of around 0.57 with around 85.36% accuracy. However, the precision which is around 0.691 is much higher than recall which is around 0.485. This means when the model calls someone a carry it is usually right, but it misses more than half of the actual carries.
 
 ## Final Model
