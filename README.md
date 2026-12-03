@@ -20,18 +20,18 @@ The dataset that I worked on comes from Oracle's Elixir that contains profession
 | `damageshare` | The percentage of the team's total damage the player contributed to in the match. |
 | `earnedgoldshare` | The percentage of the team's total earned gold the player accumulated in the match.|
 | `cspm` | The creep score per minute, measuring how many minions and monsters a player farms per minute. |
-| `carry_score` | A custom score calculted by adding a player's damage share and earned gold share to measure their overall contribution to the team's resource and damage output. (carry_score = damageshare + earnedgoldshare)  |
+| `carry_score` | A custom score calculated by adding a player's damage share and earned gold share to measure their overall contribution to the team's resource and damage output. (carry_score = damageshare + earnedgoldshare)  |
 | `carry` | A Boolean variable (True or False) indicating whether a player is considered the carry of the match. |
 
-One interesting aspect of League of Legends is how differently each position contributes to the teams success. More specifically, the ADC (Bot) and Mid Lane positions are often expected to be major contributors to the teams damage output and overall performance in the match. Both roles can have significant impacts on the outcome of the match, which raises an interesting question on which of these two positions are more likely to be the leading contributors of their teams.
+One interesting aspect of League of Legends is how differently each position contributes to the team's success. More specifically, the ADC (Bot) and Mid Lane positions are often expected to be major contributors to the teams damage output and overall performance in the match. Both roles can have significant impacts on the outcome of the match, which raises an interesting question on which of these two positions are more likely to be the leading contributors of their teams.
 
-The central question I am interested in investigating is **Are ADCS or Mid Laners more likely to be classified as the carry on their team?** To answer this question, I will be using the 2 additional columns called carry_score and carry that I created using data from existing columns in the dataset. The carry_score variable combines a player's damage share and gold share, while the carry variable identifies whether or not a player has the highest carry score on their team. These variables will allow me to compare these two positions and determine which one is more frequently classified as their team's carry.
+The central question I am interested in investigating is **Are ADCs or Mid Laners more likely to be classified as the carry on their team?** To answer this question, I will be using the 2 additional columns called carry_score and carry that I created using data from existing columns in the dataset. The carry_score variable combines a player's damage share and gold share, while the carry variable identifies whether or not a player has the highest carry score on their team. These variables will allow me to compare these two positions and determine which one is more frequently classified as their team's carry.
 
 ## Data Cleaning and Exploratory Data Analysis
 ### Data Cleaning
 The raw dataset has 165 columns, where each game could appear in up to 12 rows, one for each of the 10 players, and two summary rows for the teams. I first kept 12 relevant columns: `gameid`, `datacompleteness`, `position`, `side`, `result`, `kills`, `deaths`, `assists`, `dpm`, `damageshare`, `earnedgoldshare`, `cspm`.   Since my question is about individual players and not teams, I filtered my dataset so that it only contained player data and not team data. I also filtered on `datacompleteness` so that I only keep complete games. 
 
-I then created two new columns: `carry_score` (a player's damage plus gold share) and `carry` (True for the player with highest `carry_score`, False otherwise). I used the shares rather just purely raw stats because carrying means that the player is outperforming and standing out relative to their teammates. This resulted in a dataset containing 92240 player rows across 18448 matches played by across all teams.
+I then created two new columns: `carry_score` (a player's damage plus gold share) and `carry` (True for the player with highest `carry_score`, False otherwise). I used the shares rather then just raw stats because carrying means that the player is outperforming and standing out relative to their teammates. This resulted in a dataset containing 92240 player rows across 9224 matches (18448 team-games) played by across all teams.
 
 The first few rows of my cleaned DataFrame are shown below
 
@@ -86,14 +86,14 @@ In this section, I wanted to better visualize the real distribution of carries b
 | Sup      | 3       | 18,448 | 0.02% |
 | Top      | 2,986   | 18,448 | 16.19% |
 
-This allowed me to better visualize the true distribution of carries based on each position. Interesting enough the ADCs (Bot Lane) had a much higher carry rate than any other position. Even compared to the Mid Laners.
+This allowed me to better visualize the true distribution of carries based on each position. Interestingly the ADCs (Bot Lane) had a much higher carry rate than any other position. Even compared to the Mid Laners.
 
 ## Assessment of Missingness
 ### NMAR Analysis
 I believe the missingness of the `teamid` column is NMAR, because whether or not a team has a recorded ID depends on how well documented that team is in the provider's registry. No column in the dataset captures this. As a result, less established teams may be the ones to have a missing id, so the missingness of this column could depend on the missing value itself. Additional data that could make this columns missingness MAR, is to add a team registry column or a tier column representing which level of competitive play this team is in.
 
 ### Missingness Dependency
-I will be testing the if missingness of the `split` column depends on other columns. The two columns that I am testing the missingness of `split` on are the `league` and `side` columns.
+I will be testing if missingness of the `split` column depends on other columns. The two columns that I am testing the missingness of `split` on are the `league` and `side` columns.
 
 First, I performed a permutation test on `split` and `league`
 
@@ -123,7 +123,7 @@ I ran a permutation test by shuffling the missingness of split 1000 times to col
   frameborder="0"
 ></iframe>
 
-The **observed statistic** for this permutation test is about 0.783, indicated by the vertical red line. We find the **p-value** < 0.001. Since the **p-value** is < 0.05 which is the significance level that I set, we **reject the null hypothesis**. The missingness of `split` depends on the `league` column
+The **observed statistic** for this permutation test is about 0.783, indicated by the vertical red line. We find the **p-value** < 0.001. Since the **p-value** is < 0.05 which is the significance level that I set, we **reject the null hypothesis**. This suggests the missingness of `split` depends on the `league` column
 
 I then ran a second permutation test on `split` and `side`.
 
@@ -153,7 +153,7 @@ I ran another permutation test by shuffling the missingness of split 1000 times 
   frameborder="0"
 ></iframe>
 
-The **observed statistic** for this permutation test is 0.0, indicated by the vertical red line. We find the **p-value** = 1.0 . Since the **p-value** is > 0.05 which is the significance level that I set, we **fail to reject the null hypothesis**. The missingness of `split` does not depend on the `side` column
+The **observed statistic** for this permutation test is 0.0, indicated by the vertical red line. We find the **p-value** = 1.0 . Since the **p-value** is > 0.05 which is the significance level that I set, we **fail to reject the null hypothesis**. There is no evidence that the missingness of `split` depends on the `side` column. This is expected because every game has exactly one Blue and Red team, so side is split evenly whether or not `split` is missing.
 
 ## Hypothesis Testing
 I will be testing whether the win rate differ between games where the ADC (Bot Lane) was the team carry and games where the mid laner was the team carry. The relevant columns are `result` and `position`, where I restricted the rows where `carry` is True and `position` is bot or mid.
@@ -166,7 +166,7 @@ I will be testing whether the win rate differ between games where the ADC (Bot L
 
 **Significance level:** 0.05
 
-These are good choices because `result` is a 0/1 outcome, which means the mean of this is the win rate, measuring how often a team wins matches. A permutation test makes no assumptions about the distribution of the data, and shuffling the `position` labels allows us to simulate an environment where the carry's position has no relationship with winning. Each game keeps its true outcome, but it is randomly reassign to ADC (bot Lane) or mid Lane. The alternative is two-sided because I had no prior expectation of one role to win more often, which is why absolute difference is the matching statistic.
+These are good choices because `result` is a 0/1 outcome, which means the mean of this is the win rate, measuring how often a team wins matches. A permutation test makes no assumptions about the distribution of the data, and shuffling the `position` labels allows us to simulate an environment where the carry's position has no relationship with winning. Each game keeps its true outcome, but it is randomly reassigned to ADC (bot Lane) or mid Lane. The alternative is two-sided because I had no prior expectation of one role to win more often, which is why absolute difference is the matching statistic.
 
 I performed a permutation test with 10,000 shuffles to build the distribution of the test statistic under the null hypothesis. The plot below shows the observed statistic against that distribution.
 
@@ -186,7 +186,7 @@ This is a classification problem, where I will be using the response variable `c
 
 I will be evaluating my model with F1-score. This is because only about 20% of the players are the carries of a match, a model that always predicts "not carry" would reach around 80% accuracy while finding no carries at all. As a result, accuracy would be misleading. F1 balances the precision (how often a predicted carry is a real carry) and recall (how many real carries we find), so a model that never finds a carry scores 0. I also report the precision and recall of the model.
 
-I make the prediction after the game ends, so I know each player's `position`, `side`, `kills`, `deaths`, `assists`, `cspm`, and the match `result`. These are the statistics that are collected while the match is played, so I will train my model based on the above features. I do not use `damageshare`, `earnedgoldshare`, `carry_score`, or `dpm`: the first two define the carry label, and dpm is nearly the same as damage share, so using them would make the task trivial. I will also split the data 75% train and 25% test (69,180 and 23,060 rows), using a straified split to keep the 20% carry rate in both.
+I make the prediction after the game ends, so I know each player's `position`, `side`, `kills`, `deaths`, `assists`, `cspm`, and the match `result`. These are the statistics that are collected while the match is played, so I will train my model based on the above features. I do not use `damageshare`, `earnedgoldshare`, `carry_score`, or `dpm`: the first two define the carry label, and dpm is nearly the same as damage share, so using them would make the task trivial. I will also split the data 75% train and 25% test (69,180 and 23,060 rows), using a stratified split to keep the 20% carry rate in both.
 
 ## Baseline Model
 For the baseline model, I used a logistic regression in a single Pipeline, predicting whether a player was their team's carry. The model uses seven features:
@@ -195,14 +195,14 @@ For the baseline model, I used a logistic regression in a single Pipeline, predi
 
 The encodings and the model are all in one Pipeline, so the same transformations are applied to the training and test data. I fit the model on the training set (69,180 rows) and evaluated it on the held-out test set (23,060 rows), which tests how well it generalizes to unseen data.
 
-The training F1 was around 0.5686, nearly identical to the test F1 of around 0.570, so the model is not overfitting. I consider my current model to be decent because it got an F1 of around 0.57 with around 85.36% accuracy. However, the precision which is around 0.691 is much higher than recall which is around 0.485. This means when the model calls someone a carry it is usually right, but it misses more than half of the actual carries.
+The training F1 was around 0.5686, nearly identical to the test F1 of around 0.570, so the model is not overfitting. I consider my current model to be decent because it got an F1 of around 0.57 with around 85.36% accuracy. Accuracy alone is not very informative here, since always predicting "not carry" would reach about %80, so I rely mainly on F1. However, the precision which is around 0.691 is much higher than recall which is around 0.485. This means when the model calls someone a carry it is usually right, but it misses more than half of the actual carries.
 
 ## Final Model
-In my final model, I added four more team-relative features: `kill_share`, `assist_share`, `death_share`, and `cspm_share`. Each feature is a player's stat divided by their team's total for that game. Being the carry means standing out among your own teammates, and a raw count says little about that. Five kills in a slow game could be the most on a team or the least on the team in a high kill match. A share removes the difference in game pace, and it measure's a player's contribution relative to their four teammates. Shares are also natural for this label, because the carry is defined from team-relative shares (damage and gold) in the first place. These features use only stats that are known once the game ends, and never the label or its components, so they respect the time of prediction.
+In my final model, I added four more team-relative features: `kill_share`, `assist_share`, `death_share`, and `cspm_share`. Each feature is a player's stat divided by their team's total for that game. Being the carry means standing out among your own teammates, and a raw count says little about that. Five kills in a slow game could be the most on a team or the least on the team in a high kill match. A share removes the difference in game pace, and it measures a player's contribution relative to their four teammates. Shares are also natural for this label, because the carry is defined from team-relative shares (damage and gold) in the first place. These features use only stats that are known once the game ends, and never the label or its components, so they respect the time of prediction.
 
-The final modeling algorithm I chose is a random forest classifier in a single Pipeline, which one-hot encodes which one-hot encodes `position` and `side` and passes the numeric features through unscaled, since tree models are unaffected by feature scale. I chose a random forest over the baseline's logistic regression because it can capture interactions, such as a high kill share meaning something different for a bot laner than for a support, which a linear model cannot.
+The final modeling algorithm I chose is a random forest classifier in a single Pipeline, which one-hot encodes `position` and `side` and passes the numeric features through unscaled, since tree models are unaffected by feature scale. I chose a random forest over the baseline's logistic regression because it can capture interactions, such as a high kill share meaning something different for a bot laner than for a support, which a linear model cannot.
 
-I tuned three hyperparameters with `GridSearchCv` using 3-fold cross-validation on the training set on only the training set and F1 as the selection metric:
+I tuned three hyperparameters with `GridSearchCV` using 3-fold cross-validation  on only the training set and F1 as the selection metric:
 
 - `max_depth` (5, 10, 15): controls how complex the trees are. Too deep overfits and too shallow underfits.
 - `min_samples_leaf` (5, 20): requires a minimum number of rows per leaf, which smooths predictions and limits overfitting.
@@ -210,10 +210,10 @@ I tuned three hyperparameters with `GridSearchCv` using 3-fold cross-validation 
 
 The best combination was `max_depth=15`, `min_samples_leaf=5`, and `class_weight="balanced"`, with a cross-validated F1 of 0.670. The grid search then refit the best model on the whole training set. I evaluated it on the same held-out test set as the baseline, so the comparison reflects the models and not the data.
 
-The final model improves F1 from around, and the cross-validated F1 which is around 0.670 is close to the test F1, which suggests it generalizes. Recall rose from around 0.485 to around 0.808: the baseline model missed more than half of the carries, now the final model finds about 4 carries in 5. Precision fell from around 0.691 to around 0.589, which means the final model flags more non-carries as carries. Accuracy is essentially unchanged, which is why we judge the models by F1. Training F1 (0.78) is higher than test F1 (0.68), so there is some overfitting, but the test score is still clearly above the baseline's.
+The final model improves F1 from about 0.570 (baseline) to about 0.681, and the cross-validated F1 which is around 0.670 is close to the test F1, which suggests it generalizes. Recall rose from around 0.485 to around 0.808: the baseline model missed more than half of the carries, now the final model finds about 4 carries in 5. Precision fell from around 0.691 to around 0.589, which means the final model flags more non-carries as carries. Accuracy is essentially unchanged, which is why we judge the models by F1. Training F1 (0.78) is higher than test F1 (0.68), so there is some overfitting, but the test score is still clearly above the baseline's.
 
 ## Fairness Analysis
-I am going to access whether or not my model is fair amongst different groups. The question I am examining is: Does my final model identify carries equally well for bot players and mid players?
+I am going to assess whether or not my model is fair amongst different groups. The question I am examining is: Does my final model identify carries equally well for bot players and mid players?
 
 To do so I made two groups, **Group X:** bot players (ADCs) and **Group Y:** mid players. I evaluated both groups only on the held-out test set, using the final model's predictions without retraining. I used the F1-score evaluation metric because 
 only about 20% of players are carries, so accuracy is misleading, and F1 balances precision and recall on the carry class.
@@ -222,11 +222,11 @@ only about 20% of players are carries, so accuracy is misleading, and F1 balance
 
 **Alternative hypothesis:** The model is not equally accurate for both groups. Its F1-score for bot players differs from its F1-score for mid players.
 
-**Test statistic:** The absolute difference in F1-score, |F1(bot) − F1(mid)|.
+**Test statistic:** The absolute difference in F1-score, abs(F1(bot) − F1(mid)).
 
 **Significance level:** 0.05
 
-I performed a permutation test with 1000 shuffles. Each shuffle randomly reassigns the "bot" and "mid" labels while keeping every row's true and predicted carry values together, which simulates a environment where position has no relationship with how well the model performs. The plot below shows the observed statistic against the permuted distribution.
+I performed a permutation test with 1000 shuffles. Each shuffle randomly reassigns the "bot" and "mid" labels while keeping every row's true and predicted carry values together, which simulates an environment where position has no relationship with how well the model performs. The plot below shows the observed statistic against the permuted distribution.
 
 <iframe
   src="assets/absolute-difference-bot-mid.html"
@@ -235,6 +235,4 @@ I performed a permutation test with 1000 shuffles. Each shuffle randomly reassig
   frameborder="0"
 ></iframe>
 
-I got the F1-score for bot players was around 0.749 and 0.646 for mid players, with an observed difference of around 0.10. None of the 
-
-**Results:** The final model's F1-score was about 0.749 for bot players and 0.646 for mid players, an observed difference of about 0.10. None of the 1000 permuted differences was as large as the observed one, giving a **p-value < 0.001**, which is below the 0.05 significance level, so we reject the null hypothesis. This suggests the model identifies carries more accurately for bot players than for mid players.
+I got the F1-score for bot players was around 0.749 and 0.646 for mid players, with an observed difference of around 0.10. None of the 1000 permuted differences was as large as the observed one, giving a **p-value < 0.001**, which is below the 0.05 significance level, so we reject the null hypothesis. This suggests the model identifies carries more accurately for bot players than for mid players.
