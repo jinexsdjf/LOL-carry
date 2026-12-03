@@ -234,9 +234,6 @@ I performed a permutation test with 1000 shuffles. Each shuffle randomly reassig
   height="450"
   frameborder="0"
 ></iframe>
-bot 0.7486157253599114
-mid 0.6461193611655927
-observed: 0.10249636419431873 p-value: 0.0
 
 I got the F1-score for bot players was around 0.749 and 0.646 for mid players, with an observed difference of around 0.10. None of the 
 
